@@ -24,7 +24,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BallUSphereActor")
 	class USphereComponent* CollisionSphere;
 
-	UPROPERTY(EditAnywhere, Category = "SpeedActor")
+	UPROPERTY(EditAnywhere, Category = "SpeedBallClass")
 	float Speed = 10.0;
 
 protected:

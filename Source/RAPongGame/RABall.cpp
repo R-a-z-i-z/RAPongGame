@@ -2,10 +2,12 @@
 
 
 #include "RABall.h"
+#include "Components/TextBlock.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SphereComponent.h"
 #include "RAPlayerController.h"
+#include "RAHUD.h"
 
 
 
@@ -102,8 +104,8 @@ void ARABall::OnActorOverlapBegin(AActor* OverlappedActor, AActor* OtherActor)
 	ARAPlayerController* playerController = Cast<ARAPlayerController>(GetWorld()->GetFirstPlayerController());
 	FText BlueText = FText::FromString(FString::FromInt(blueScore));
 	FText RedScore = FText::FromString(FString::FromInt(redScore));
-	playerController->HUDObj->blueScore->SetText(BlueText);
-	playerController->HUDObj->redScore->SetText(redScore);
+	playerController->HUDObj->BlueScore->SetText(BlueText);
+	playerController->HUDObj->RedScore->SetText(RedScore);
 
 }
 

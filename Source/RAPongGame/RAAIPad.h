@@ -4,7 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "RABall.h"
 #include "RAAIPad.generated.h"
+
 
 UCLASS()
 class RAPONGGAME_API ARAAIPad : public AActor
@@ -14,6 +16,22 @@ class RAPONGGAME_API ARAAIPad : public AActor
 public:	
 	// Sets default values for this actor's properties
 	ARAAIPad();
+
+	UPROPERTY(VisibleAnywhere,BlueprintReadWrite, Category ="SceneComponentRoot")
+	USceneComponent* StaticSceneMeshRoot;
+
+	UPROPERTY(EditAnywhere , Category = "StaticMeshComponent")
+	UStaticMeshComponent* StaticMeshComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite,Category = "CollisionUBox")
+	class UBoxComponent* CollisionUBox;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RABall")
+	ARABall* RABall;
+
+	UPROPERTY(EditAnywhere, Category = "Speed")
+	float Speed = 2.0;
+
 
 protected:
 	// Called when the game starts or when spawned
