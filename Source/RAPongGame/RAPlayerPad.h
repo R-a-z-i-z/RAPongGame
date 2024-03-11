@@ -6,6 +6,8 @@
 #include "GameFramework/Pawn.h"
 #include "RAPlayerPad.generated.h"
 
+
+
 UCLASS()
 class RAPONGGAME_API ARAPlayerPad : public APawn
 {
@@ -14,6 +16,20 @@ class RAPONGGAME_API ARAPlayerPad : public APawn
 public:
 	// Sets default values for this pawn's properties
 	ARAPlayerPad();
+
+	UPROPERTY(VisibleAnywhere,BlueprintReadWrite,Category = "SceneComponent")
+	class USceneComponent* SceneMeshComponentRoot;
+
+	UPROPERTY(EditAnywhere,Category = "StaticMeshComponent")
+	class UStaticMeshComponent* StaticMeshComponentl;
+
+	UPROPERTY(VisibleAnywhere,Category = "CameraComponent")
+	class UCameraComponent* CameraComponent;
+
+	UPROPERTY(VisibleAnywhere,Category = "CollisionComponent")
+	class UBoxComponent* CollisionBox;
+
+	class UFloatingPawnMovement* PlayerFlaotingMovements;
 
 protected:
 	// Called when the game starts or when spawned
@@ -25,5 +41,11 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+private:
+	//players trajectory
+	float MoveUpAmount = 0;
+
+	virtual void MoveUp(float Amount);
 
 };
