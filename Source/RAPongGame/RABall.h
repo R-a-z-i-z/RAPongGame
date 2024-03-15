@@ -10,22 +10,25 @@ UCLASS()
 class RAPONGGAME_API ARABall : public AActor
 {
 	GENERATED_BODY()
-	
-public:	
+
+public:
 	// Sets default values for this actor's properties
 	ARABall();
 
-	UPROPERTY(VisibleAnywhere,BlueprintReadWrite, Category = "BallSceneActor")
-	 USceneComponent* StaticSceneRoot;
+	//UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Actor")
+	//class UProjectileMovementComponent* projectileMovement;
 
-	UPROPERTY(EditAnywhere, Category = "BallStaticMeshActor")
-	  UStaticMeshComponent* StaticMeshComponent;
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Actor")
+	USceneComponent* StaticSceneRoot;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BallUSphereActor")
+	UPROPERTY(EditAnywhere, Category = "Actor")
+	UStaticMeshComponent* StaticMeshComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Actor")
 	class USphereComponent* CollisionSphere;
 
-	UPROPERTY(EditAnywhere, Category = "SpeedBallClass")
-	float Speed = 10.0;
+	UPROPERTY(EditAnywhere, Category = "Actor")
+	float Speed = 5.0f;
 
 protected:
 	// Called when the game starts or when spawned
@@ -34,7 +37,7 @@ protected:
 	UFUNCTION()
 	void OnActorOverlapBegin(AActor* OverlappedActor, AActor* OtherActor);
 
-public:	
+public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
@@ -43,8 +46,8 @@ private:
 	FVector CurrentLocation;
 	bool XDirection = true;
 	bool YDirection = true;
-	int32 blueScore = 0;
-	 int32 redScore = 0;
+	int32 greenScore = 0;
+	int32 yellowScore = 0;
 
 
 };

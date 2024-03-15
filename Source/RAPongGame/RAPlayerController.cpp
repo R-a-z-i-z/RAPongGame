@@ -5,9 +5,21 @@
 #include "RAHUD.h"
 
 
+ARAPlayerController::ARAPlayerController()
+{
+
+}
+
 void ARAPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
+	
+}
+
+void ARAPlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
 	if (WBP_HUD)
 	{
 		HUDObj = CreateWidget<URAHUD>(GetWorld(), WBP_HUD);

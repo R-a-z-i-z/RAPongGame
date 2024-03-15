@@ -17,10 +17,12 @@ class RAPONGGAME_API URAHUD : public UUserWidget
 public:
 	void NativeConstruct() override;
 
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
-	class UTextBlock* BlueScore = nullptr;
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	class UTextBlock* GreenScore = nullptr;
 
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
-	class UTextBlock* RedScore = nullptr;
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	class UTextBlock* YellowScore = nullptr;
+
+
 	
 };

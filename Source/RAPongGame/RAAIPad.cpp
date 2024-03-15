@@ -10,20 +10,31 @@ ARAAIPad::ARAAIPad()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
-	StaticSceneMeshRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneComponentRoot"));
+    StaticSceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneComponentRoot"));
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMeshComponent"));
-	CollisionUBox = CreateDefaultSubobject<UBoxComponent>(TEXT("UBoxComponent"));
+	CollisionBox = CreateDefaultSubobject<UBoxComponent>(TEXT("UBoxComponent"));
 
-	CollisionUBox->SetSimulatePhysics(true);
-	CollisionUBox->SetCollisionProfileName("AICollisionPad");
-	CollisionUBox->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	CollisionBox->SetSimulatePhysics(false);
+    CollisionBox->SetCollisionProfileName("BlockAll");
+	CollisionBox->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+    CollisionBox->SetEnableGravity(false);
+    
+    CollisionBox->GetBodyInstance()->bLockXTranslation = false;
+    CollisionBox->GetBodyInstance()->bLockYTranslation = true;
+    CollisionBox->GetBodyInstance()->bLockZTranslation = true;
 
-	SetRootComponent(CollisionUBox);
-	StaticSceneMeshRoot->SetupAttachment(RootComponent);
-	StaticMeshComponent->SetupAttachment(StaticSceneMeshRoot);
+    SetRootComponent(CollisionBox);
+    StaticSceneRoot->SetupAttachment(RootComponent);
+    StaticMeshComponent->SetupAttachment(StaticSceneRoot);
 
-	StaticMeshComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	StaticMeshComponent->SetCollisionProfileName(TEXT("IgnoreAll"));
+    StaticMeshComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    StaticMeshComponent->SetCollisionProfileName(TEXT("IgnoreAll"));
+    /*
+    CollisionBox->GetBodyInstance()->bLockXRotation = true;
+    CollisionBox->GetBodyInstance()->bLockYRotation = true;
+    CollisionBox->GetBodyInstance()->bLockZRotation = true;
+    */
+
 
 }
 
@@ -37,20 +48,23 @@ void ARAAIPad::BeginPlay()
 // Called every frame
 void ARAAIPad::Tick(float DeltaTime)
 {
-	Super::Tick(DeltaTime);
+    Super::Tick(DeltaTime);
 
-	FVector CurrentLocation = GetActorLocation();
-	FVector LocationBall = RABall->GetActorLocation();
+    // Check if the RABall reference is valid
 
-	if (CurrentLocation.X < LocationBall.X)
-	{
-		CurrentLocation.X += 1 * Speed;
-	}
-	if(CurrentLocation.X > LocationBall.X)
-	{
-		CurrentLocation.X -= 1 * Speed;
-	}
-	SetActorLocation(CurrentLocation);
+    
+    FVector CurrentLocation = GetActorLocation();
+    FVector LocationBall = RABall->GetActorLocation();
+
+    if (CurrentLocation.X < LocationBall.X)
+    {
+        CurrentLocation.X += 1 * Speed;
+    }
+    if (CurrentLocation.X > LocationBall.X)
+    {
+        CurrentLocation.X -= 1 * Speed;
+    }
+    SetActorLocation(CurrentLocation);
 
 }
 

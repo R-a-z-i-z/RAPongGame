@@ -17,19 +17,19 @@ public:
 	// Sets default values for this pawn's properties
 	ARAPlayerPad();
 
-	UPROPERTY(VisibleAnywhere,BlueprintReadWrite,Category = "SceneComponent")
-	class USceneComponent* SceneMeshComponentRoot;
+	UPROPERTY(VisibleAnywhere,BlueprintReadWrite,Category = "RAPawn")
+		USceneComponent* StaticSceneRoot;
 
-	UPROPERTY(EditAnywhere,Category = "StaticMeshComponent")
-	class UStaticMeshComponent* StaticMeshComponentl;
+	UPROPERTY(EditAnywhere,Category = "RAPawn")
+		UStaticMeshComponent* StaticMeshComponent;
 
-	UPROPERTY(VisibleAnywhere,Category = "CameraComponent")
+	UPROPERTY(EditAnywhere,Category = "RAPawn")
 	class UCameraComponent* CameraComponent;
 
-	UPROPERTY(VisibleAnywhere,Category = "CollisionComponent")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite,Category = "RAPawn")
 	class UBoxComponent* CollisionBox;
 
-	class UFloatingPawnMovement* PlayerFlaotingMovements;
+	class UFloatingPawnMovement* PlayerFloatingMovements;
 
 protected:
 	// Called when the game starts or when spawned

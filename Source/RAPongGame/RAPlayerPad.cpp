@@ -1,37 +1,58 @@
 // Fill out your copyright notice in the Description page of Project Settings.
-
+#include "RAPlayerPad.h"
 #include "Components/InputComponent.h"
 #include "GameFramework/FloatingPawnMovement.h"
 #include "Camera/CameraComponent.h"
+#include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include <Kismet/GameplayStatics.h>
-#include "Components/BoxComponent.h"
-#include "RAPlayerPad.h"
+
+
+
 
 
 
 // Sets default values
 ARAPlayerPad::ARAPlayerPad()
 {
- 	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	SceneMeshComponentRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneMeshComponentRoot"));
-	  StaticMeshComponentl = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMeshComponent"));
-	       CameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("CameraComponent"));
-		      CollisionBox = CreateDefaultSubobject<UBoxComponent>(TEXT("CollisionComponent"));
+	StaticSceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneMeshComponentRoot"));
+	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMeshComponent"));
+	CameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("CameraComponent"));
+	CollisionBox = CreateDefaultSubobject<UBoxComponent>(TEXT("CollisionComponent"));
+	PlayerFloatingMovements = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("PlayerFloatingMovements"));
 
 
-		   CollisionBox->SetSimulatePhysics(true);
-		   CollisionBox->SetCollisionProfileName("Player");
-		   CollisionBox->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	CollisionBox->SetSimulatePhysics(true);
 
-		   SetRootComponent(CollisionBox);
-		   StaticMeshComponentl->SetupAttachment(RootComponent);
-		   StaticMeshComponentl->SetupAttachment(StaticMeshComponentl);
+	CollisionBox->SetCollisionProfileName("BlockAllDynamic");
+	CollisionBox->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	CollisionBox->SetEnableGravity(false);
 
-		   StaticMeshComponentl->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		   StaticMeshComponentl->SetCollisionProfileName(TEXT("IgnoreAll"));
+	//CollisionBox->GetBodyInstance()->bLockXTranslation = false;
+	CollisionBox->GetBodyInstance()->bLockXTranslation = false;
+	CollisionBox->GetBodyInstance()->bLockYTranslation = true;
+	CollisionBox->GetBodyInstance()->bLockZTranslation = true;
+
+	AutoPossessPlayer = EAutoReceiveInput::Player0;
+
+	CollisionBox->GetBodyInstance()->bLockXRotation = true;
+	CollisionBox->GetBodyInstance()->bLockYRotation = true;
+	CollisionBox->GetBodyInstance()->bLockZRotation = true;
+	
+
+	SetRootComponent(CollisionBox);
+	StaticSceneRoot->SetupAttachment(RootComponent);
+	StaticMeshComponent->SetupAttachment(StaticSceneRoot);
+
+	StaticMeshComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	StaticMeshComponent->SetCollisionProfileName(TEXT("IgnoreAll"));
+
+
+	
+	
 
 
 }
@@ -58,12 +79,10 @@ void ARAPlayerPad::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	{
 		PlayerInputComponent->BindAxis("MoveUp", this, &ARAPlayerPad::MoveUp);
 	}
-
-
 }
 
 void ARAPlayerPad::MoveUp(float Amount)
 {
-	PlayerFlaotingMovements->AddInputVector(GetActorForwardVector() * Amount);
+	PlayerFloatingMovements->AddInputVector(GetActorForwardVector() * Amount);
 }
 

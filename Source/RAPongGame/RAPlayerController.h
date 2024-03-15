@@ -15,6 +15,9 @@ class RAPONGGAME_API ARAPlayerController : public APlayerController
 	GENERATED_BODY()
 	
 public:
+
+	ARAPlayerController();
+
 	UPROPERTY(EditAnywhere, Category = HUD)
 	TSubclassOf<class URAHUD> WBP_HUD;
 
@@ -23,5 +26,7 @@ public:
 protected:
 	//Called when the game starts or when spawned 
 	virtual void BeginPlay() override;
+
+	virtual void SetupInputComponent() override;
 	
 };

@@ -1,10 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
-
+#include "RABall.h"
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "RABall.h"
 #include "RAAIPad.generated.h"
 
 
@@ -17,20 +16,20 @@ public:
 	// Sets default values for this actor's properties
 	ARAAIPad();
 
-	UPROPERTY(VisibleAnywhere,BlueprintReadWrite, Category ="SceneComponentRoot")
-	USceneComponent* StaticSceneMeshRoot;
+	UPROPERTY(VisibleAnywhere,BlueprintReadWrite, Category ="RAActor")
+	USceneComponent* StaticSceneRoot;
 
-	UPROPERTY(EditAnywhere , Category = "StaticMeshComponent")
+	UPROPERTY(EditAnywhere , Category = "RAActor")
 	UStaticMeshComponent* StaticMeshComponent;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite,Category = "CollisionUBox")
-	class UBoxComponent* CollisionUBox;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite,Category = "RAActor")
+	class UBoxComponent* CollisionBox;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RABall")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RAActor")
 	ARABall* RABall;
 
-	UPROPERTY(EditAnywhere, Category = "Speed")
-	float Speed = 2.0;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite ,Category = "RAActor")
+	float Speed = 5.0;
 
 
 protected:
